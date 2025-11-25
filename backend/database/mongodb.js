@@ -5,7 +5,13 @@ const connectMongoDB = async () => {
 
   if (!uri) {
     throw new Error(
-      "MONGODB_URI não foi definido. Configure o .env antes de iniciar o servidor."
+      "MONGODB_URI não foi definido. Configure a variável de ambiente MONGODB_URI no Render."
+    );
+  }
+
+  if (!uri.startsWith('mongodb://') && !uri.startsWith('mongodb+srv://')) {
+    throw new Error(
+      "MONGODB_URI inválido. A string de conexão deve começar com 'mongodb://' ou 'mongodb+srv://'"
     );
   }
 
